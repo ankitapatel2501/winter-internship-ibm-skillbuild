@@ -1,0 +1,164 @@
+{
+  "dataset": {
+    "path": "heart_disease.csv",
+    "raw_rows": 303,
+    "duplicates_removed": 1,
+    "clean_rows": 302,
+    "train_rows": 180,
+    "val_rows": 61,
+    "test_rows": 61,
+    "preprocessed_feature_dim": 24,
+    "preprocessed_feature_names": [
+      "num__age",
+      "num__trestbps",
+      "num__chol",
+      "num__thalach",
+      "num__oldpeak",
+      "num__ca",
+      "bin__sex",
+      "bin__fbs",
+      "bin__exang",
+      "bin__ca_is_missing",
+      "bin__thal_is_missing",
+      "cat__cp_0.0",
+      "cat__cp_1.0",
+      "cat__cp_2.0",
+      "cat__cp_3.0",
+      "cat__restecg_0.0",
+      "cat__restecg_1.0",
+      "cat__restecg_2.0",
+      "cat__slope_0.0",
+      "cat__slope_1.0",
+      "cat__slope_2.0",
+      "cat__thal_1.0",
+      "cat__thal_2.0",
+      "cat__thal_3.0"
+    ]
+  },
+  "cross_validation_5fold_dev": {
+    "pytorch_mlp_cv": {
+      "accuracy_mean": 0.8465986394557824,
+      "accuracy_std": 0.0402242343910687,
+      "precision_mean": 0.8557492877492876,
+      "precision_std": 0.029024851303075434,
+      "recall_mean": 0.8629629629629629,
+      "recall_std": 0.05076024490329367,
+      "f1_mean": 0.8590455049944505,
+      "f1_std": 0.03813848007975944,
+      "roc_auc_mean": 0.9031727531727529,
+      "roc_auc_std": 0.028572659244160213,
+      "pr_auc_mean": 0.9178315002108602,
+      "pr_auc_std": 0.018093787356948672,
+      "log_loss_mean": 0.3841021753149304,
+      "log_loss_std": 0.06028993622335872
+    },
+    "logistic_regression_cv": {
+      "accuracy_mean": 0.8466836734693878,
+      "accuracy_std": 0.04766427638277072,
+      "precision_mean": 0.8438903987291084,
+      "precision_std": 0.056981621462819536,
+      "recall_mean": 0.8854700854700855,
+      "recall_std": 0.024385201055875414,
+      "f1_mean": 0.8636035715411122,
+      "f1_std": 0.03917866725077784,
+      "roc_auc_mean": 0.901061901061901,
+      "roc_auc_std": 0.028933876343959962,
+      "pr_auc_mean": 0.9150918637994809,
+      "pr_auc_std": 0.019775595732737992,
+      "log_loss_mean": 0.3886824340111836,
+      "log_loss_std": 0.06536795976861022
+    }
+  },
+  "pytorch_mlp": {
+    "best_epoch": 12,
+    "total_epochs_run": 37,
+    "architecture": {
+      "input_dim": 24,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "dropout_rates": [
+        0.3,
+        0.25
+      ]
+    },
+    "train": {
+      "accuracy": 0.8833333333333333,
+      "precision": 0.8666666666666667,
+      "recall": 0.9285714285714286,
+      "f1": 0.896551724137931,
+      "roc_auc": 0.9412643106022897,
+      "pr_auc": 0.9435865568129874,
+      "log_loss": 0.318507355408419
+    },
+    "val": {
+      "accuracy": 0.819672131147541,
+      "precision": 0.84375,
+      "recall": 0.8181818181818182,
+      "f1": 0.8307692307692308,
+      "roc_auc": 0.8820346320346321,
+      "pr_auc": 0.8888850716955853,
+      "log_loss": 0.4333368027465697
+    },
+    "test": {
+      "accuracy": 0.7213114754098361,
+      "precision": 0.7666666666666667,
+      "recall": 0.696969696969697,
+      "f1": 0.7301587301587301,
+      "roc_auc": 0.8658008658008658,
+      "pr_auc": 0.8970903182870134,
+      "log_loss": 0.45431539313826613
+    },
+    "test_confusion_matrix": [
+      [
+        21,
+        7
+      ],
+      [
+        10,
+        23
+      ]
+    ]
+  },
+  "baselines": {
+    "majority_class_test": {
+      "accuracy": 0.5409836065573771,
+      "precision": 0.5409836065573771,
+      "recall": 1.0,
+      "f1": 0.7021276595744681,
+      "roc_auc": 0.5,
+      "pr_auc": 0.5409836065573771,
+      "log_loss": 7.398470189206085
+    },
+    "logistic_regression": {
+      "train": {
+        "accuracy": 0.8833333333333333,
+        "precision": 0.8737864077669902,
+        "recall": 0.9183673469387755,
+        "f1": 0.8955223880597015,
+        "roc_auc": 0.9548282727725237,
+        "pr_auc": 0.9592011648473527,
+        "log_loss": 0.2781010996609519
+      },
+      "val": {
+        "accuracy": 0.7540983606557377,
+        "precision": 0.8214285714285714,
+        "recall": 0.696969696969697,
+        "f1": 0.7540983606557377,
+        "roc_auc": 0.8798701298701299,
+        "pr_auc": 0.903136440485797,
+        "log_loss": 0.46106601061674723
+      },
+      "test": {
+        "accuracy": 0.7704918032786885,
+        "precision": 0.8064516129032258,
+        "recall": 0.7575757575757576,
+        "f1": 0.78125,
+        "roc_auc": 0.8560606060606061,
+        "pr_auc": 0.8851987491183403,
+        "log_loss": 0.49597816222153546
+      }
+    }
+  }
+}
